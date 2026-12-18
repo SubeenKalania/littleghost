@@ -7,7 +7,8 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   backgroundColor: '#070a1f',
   plugins: {
-    // Full screen game: hide the status bar and navigation bar. A swipe from the edge shows them briefly.
+    // Full screen game: hide the status bar and navigation bar on Android and the status bar on iOS.
+    // On Android a swipe from the edge shows them briefly.
     SystemBars: {
       hidden: true,
       style: 'DARK',
@@ -15,6 +16,12 @@ const config: CapacitorConfig = {
       insetsHandling: 'native',
       initialViewportFitValueHint: 'cover',
     },
+  },
+  ios: {
+    // no rubber band bounce when a finger drags across the game
+    scrollEnabled: false,
+    // the page handles notches itself with env(safe-area-inset-*) in index.css
+    contentInset: 'never',
   },
   android: {
     // Assets are bundled inside the app, so nothing is ever loaded over plain http

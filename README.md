@@ -14,6 +14,26 @@ npm test          # unit tests for the game rules
 
 Requires Node 20 or newer. There is no backend, no account system and no external API.
 
+## Android app (Google Play)
+
+The game ships to Android with [Capacitor](https://capacitorjs.com), which puts the built web game inside a small native app, so it runs fully offline. The Android project lives in `android/` and is committed like any other source.
+
+You need Android Studio (it brings the Android SDK and Java).
+
+```bash
+npm run android:sync   # build the web game and copy it into android/
+npm run android:open   # open the project in Android Studio
+```
+
+In Android Studio, press Run to try it on a phone or emulator. For the Play Store, use Build, Generate Signed App Bundle and pick the release variant.
+
+* The app id is `com.subeenkalania.littleghost`. It can never change once the game is on Google Play.
+* Release signing reads `android/keystore.properties`. Copy `android/keystore.properties.example`, fill it in, and keep the key file and passwords backed up. Both are ignored by git.
+* The app runs full screen in landscape. The Android back button closes help, pauses, resumes, leaves the game over screen and then exits from the menu. Sending the app to the background pauses the round.
+* App icon and splash sources are in `assets/`. After changing them, run `npx @capacitor/assets generate --android --iconBackgroundColor '#070a1f' --splashBackgroundColor '#070a1f'`.
+* Bump `versionCode` (by 1) and `versionName` in `android/app/build.gradle` for every upload to Google Play.
+* The privacy policy for the store listing is `PRIVACY.md`.
+
 ## How to play
 
 | Action | Keyboard | Touch |

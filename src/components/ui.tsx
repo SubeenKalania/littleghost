@@ -24,11 +24,20 @@ export function Button({
   return <button type="button" {...props} className={`${BASE} ${VARIANTS[variant]} ${className}`} />
 }
 
+// the backdrop covers the whole screen, but the dialog itself stays clear of notches and the gesture bar
+const SAFE_PADDING = {
+  padding:
+    'max(0.75rem, env(safe-area-inset-top)) ' +
+    'max(0.75rem, env(safe-area-inset-right)) ' +
+    'max(0.75rem, env(safe-area-inset-bottom)) ' +
+    'max(0.75rem, env(safe-area-inset-left))',
+}
+
 /** Modal shell: dimmed, blurred backdrop over the game with a trapped-focus dialog. */
 export function Overlay({ label, children, wide = false }: { label: string; children: ReactNode; wide?: boolean }) {
   const ref = useFocusTrap<HTMLDivElement>()
   return (
-    <div className="fixed inset-0 z-40 grid place-items-center overflow-y-auto bg-night-950/65 p-3 backdrop-blur-[3px] animate-fade">
+    <div className="fixed inset-0 z-40 grid place-items-center overflow-y-auto bg-night-950/65 p-3 backdrop-blur-[3px] animate-fade" style={SAFE_PADDING}>
       <div
         ref={ref}
         role="dialog"

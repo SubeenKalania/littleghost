@@ -61,7 +61,8 @@ export class Renderer {
 
   /** Match the backing store to the CSS size and device pixel ratio so art stays crisp on high-DPI screens. */
   resize(cssWidth: number, cssHeight: number, dpr: number) {
-    const ratio = clamp(dpr, 1, 2.5)
+    // 2x is already sharp on phones; going higher costs fill rate and battery for no visible gain
+    const ratio = clamp(dpr, 1, 2)
     this.canvas.width = Math.max(1, Math.round(cssWidth * ratio))
     this.canvas.height = Math.max(1, Math.round(cssHeight * ratio))
     this.scale = this.canvas.width / WORLD_W

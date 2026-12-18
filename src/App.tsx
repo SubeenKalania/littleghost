@@ -15,6 +15,7 @@ import type { GameEngine } from './game/engine'
 import { applyRound, loadSave, writeSave } from './game/storage'
 import type { GamePhase, GameResult, HudState, SaveData, SkinId } from './game/types'
 import { useMediaQuery, useReducedMotion, useTouchDevice } from './hooks/useMediaQuery'
+import { exitApp, useNativeApp } from './hooks/useNativeApp'
 
 const INITIAL_HUD: HudState = { score: 0, timeLeft: GAME_DURATION }
 
@@ -128,6 +129,19 @@ export default function App() {
     return () => document.removeEventListener('visibilitychange', onHide)
   }, [])
 
+  // Android back button: close help, pause, resume from pause, leave game over, then exit from the menu
+  useNativeApp({
+    onBack: () => {
+      const engine = engineRef.current
+      if (helpOpen) setHelpOpen(false)
+      else if (!engine || engine.phase === 'menu') exitApp()
+      else if (engine.phase === 'playing') engine.pause()
+      else if (engine.phase === 'paused') engine.resume()
+      else toMenu()
+    },
+    onBackground: () => engineRef.current?.pause(),
+  })
+
   if (!assets) {
     return (
       <LoadingScreen
@@ -146,7 +160,7 @@ export default function App() {
   const joystickOverlay = touch && !portrait
 
   return (
-    <div className="relative flex h-dvh flex-col overflow-hidden">
+    <div className="relative flex h-full flex-col overflow-hidden">
       {/* soft blurred copy of the map keeps the page in the same moonlit palette */}
       <div
         aria-hidden

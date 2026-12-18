@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@custom-variant short (@media (max-height: 520px));
+
+@theme {
+  --color-night-950: #070a1f;
+  --color-night-900: #0b1030;
+  --color-night-800: #121a45;
+  --color-night-700: #1c2766;
+  --color-lav-200: #e2d9ff;
+  --color-lav-300: #c9b9ff;
+  --color-lav-400: #b39dff;
+  --color-lav-500: #9a7fff;
+  --color-cream: #fbf3e0;
+  --color-cream-dim: #d4cbe6;
+  --color-aqua: #5ff0e0;
+  --color-ember: #ffb86b;
+  --color-rose: #ff7a9c;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-ui: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --shadow-glow: 0 0 0 1px rgb(179 157 255 / 0.22), 0 24px 70px -24px rgb(120 90 255 / 0.55);
+
+  --animate-pop: pop 0.38s cubic-bezier(0.22, 1.4, 0.36, 1);
+  --animate-float: float 4.5s ease-in-out infinite;
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  --animate-fade: fade 0.25s ease-out both;
+  --animate-urgent: urgent 0.9s ease-in-out infinite;
+  --animate-orbit: orbit 1.4s linear infinite;
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.28); }
+    100% { transform: scale(1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes urgent {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-night-950);
+  color: var(--color-cream);
+  font-family: var(--font-ui);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lav-200);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
